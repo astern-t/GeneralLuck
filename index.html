@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>General Luck Store Nazaré</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Logo for Lola Brunch And Coffee -->
+    <link rel="icon" type="image/jpeg" href="logo.jpg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'heading': ['Poppins', 'sans-serif'],
+                        'body': ['Lora', 'serif'],
+                    },
+                    colors: {
+                        'rose-gold': '#D8A788',
+                        'ocean-teal': '#008080',
+                        'sunny-coral': '#FF8C69',
+                        'dark-charcoal': '#3D352E',
+                        'light-bg': '#FAF7F2',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .fade-in-up { opacity: 0; transform: translateY(20px); transition: opacity 0.8s ease-out, transform 0.8s ease-out; }
+        .fade-in-up.is-visible { opacity: 1; transform: translateY(0); }
+        .carousel-container { touch-action: pan-y; -ms-touch-action: pan-y; }
+        .carousel-track { display: flex; transition: transform 0.5s cubic-bezier(0.5, 0, 0.5, 1); }
+        .carousel-slide { flex: 0 0 80%; margin-right: 1rem; }
+        @media (min-width: 640px) { .carousel-slide { flex-basis: 50%; } }
+        @media (min-width: 1024px) { .carousel-slide { flex-basis: 25%; } }
+    </style>
+</head>
+<body class="bg-light-bg font-body text-dark-charcoal">
+
+    <!-- Header & Desktop Nav -->
+    <header id="main-nav" class="fixed top-0 left-0 w-full z-50 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-6 sm:px-8 flex justify-between items-center h-20">
+            <a href="#" class="flex items-center space-x-3 group">
+                <img src="logo.jpg" alt="General Lunch Store Logo" class="w-10 h-10 rounded-full shadow object-contain transition-transform duration-200 group-hover:scale-105" draggable="false" />
+                <span class="text-2xl font-heading font-bold" style="color:#D8A788;">General Luck Store</span>
+            </a>
+            <nav class="hidden lg:flex items-center space-x-8">
+                <a href="#about-us" class="transition-colors duration-200 font-semibold" style="color:#D8A788;" onmouseover="this.style.color='#FF8C69'" onmouseout="this.style.color='#D8A788'">About Us</a>
+                <a href="#menu" class="transition-colors duration-200 font-semibold" style="color:#D8A788;" onmouseover="this.style.color='#FF8C69'" onmouseout="this.style.color='#D8A788'">Menu</a>
+                <a href="#gallery" class="transition-colors duration-200 font-semibold" style="color:#D8A788;" onmouseover="this.style.color='#FF8C69'" onmouseout="this.style.color='#D8A788'">Gallery</a>
+                <a href="#contact" class="transition-colors duration-200 font-semibold" style="color:#D8A788;" onmouseover="this.style.color='#FF8C69'" onmouseout="this.style.color='#D8A788'">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Mobile Bottom Tab Bar -->
+    <nav class="lg:hidden fixed bottom-0 left-0 w-full z-50 bg-white/90 backdrop-blur-md border-t border-gray-200 shadow-2xl animate-fade-in-up">
+        <style>
+            @keyframes tabBarFadeInUp {
+                from { opacity: 0; transform: translateY(32px);}
+                to { opacity: 1; transform: translateY(0);}
+            }
+            .animate-fade-in-up {
+                animation: tabBarFadeInUp 0.8s cubic-bezier(.44,1.32,.65,1) 0.15s both;
+            }
+            .tabbar-link {
+                color: rgb(64,75,160);
+                transition: color 0.3s cubic-bezier(.44,1.32,.65,1), background 0.25s, transform 0.2s;
+                border-radius: 1.25rem;
+                padding: 0.5rem 1rem;
+                position: relative;
+                overflow: hidden;
+            }
+            .tabbar-link .bar-anim {
+                content: "";
+                display: block;
+                position: absolute;
+                bottom: 0.15rem;
+                left: 35%;
+                width: 30%;
+                height: 4px;
+                background: #b6a6f8;
+                border-radius: 2px 2px 9999px 9999px;
+                opacity: 0;
+                transform: scaleX(0.6);
+                transition: opacity 0.25s, transform 0.25s;
+                z-index: 0;
+            }
+            .tabbar-link:hover,
+            .tabbar-link:focus {
+                color: #b6a6f8;
+                background: rgba(182,166,248,0.08);
+                transform: translateY(-4px) scale(1.04);
+                box-shadow: 0 6px 32px -6px #b6a6f855;
+            }
+            .tabbar-link:hover .bar-anim,
+            .tabbar-link:focus .bar-anim {
+                opacity: 1;
+                transform: scaleX(1);
+            }
+            .tabbar-link svg {
+                transition: transform 0.25s cubic-bezier(.44,1.32,.65,1);
+            }
+            .tabbar-link:hover svg,
+            .tabbar-link:focus svg {
+                transform: scale(1.14) rotate(-7deg);
+            }
+        </style>
+        <div class="flex justify-around items-center h-20 text-xs" style="color: #b57a4c;">
+            <a href="#home" class="tabbar-link flex flex-col items-center space-y-1 font-heading font-semibold" style="color: #b57a4c;">
+                <span class="relative flex flex-col items-center">
+                    <svg class="w-6 h-6 mb-1" fill="none" stroke="currentColor" style="color: #b57a4c;" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+                    </svg>
+                    <span class="bar-anim"></span>
+                </span>
+                <span style="color: #b57a4c;">Início</span>
+            </a>
+            <a href="#the-menu" class="tabbar-link flex flex-col items-center space-y-1 font-heading font-semibold" style="color: #b57a4c;">
+                <span class="relative flex flex-col items-center">
+                    <svg class="w-6 h-6 mb-1" fill="none" stroke="currentColor" style="color: #b57a4c;" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                    <span class="bar-anim"></span>
+                </span>
+                <span style="color: #b57a4c;">Menu</span>
+            </a>
+            <a href="#gallery" class="tabbar-link flex flex-col items-center space-y-1 font-heading font-semibold" style="color: #b57a4c;">
+                <span class="relative flex flex-col items-center">
+                    <svg class="w-6 h-6 mb-1" fill="none" stroke="currentColor" style="color: #b57a4c;" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                    </svg>
+                    <span class="bar-anim"></span>
+                </span>
+                <span style="color: #b57a4c;">Galeria</span>
+            </a>
+            <a href="#find-us" class="tabbar-link flex flex-col items-center space-y-1 font-heading font-semibold" style="color: #b57a4c;">
+                <span class="relative flex flex-col items-center">
+                    <svg class="w-6 h-6 mb-1" fill="none" stroke="currentColor" style="color: #b57a4c;" viewBox="0 0 24 24">
+                        <rect x="4" y="5" width="16" height="14" rx="2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M8 3v4M16 3v4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <rect x="9" y="13" width="6" height="4" rx="1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <span class="bar-anim"></span>
+                </span>
+                <span style="color: #b57a4c;">Reserva</span>
+            </a>
+        </div>
+    </nav>
+    
+   
+
+    <div class="w-full pb-20 lg:pb-0">
+        <!-- Hero Section: Modern, Airy, Mobile-First, Backgrounded, Enhanced Readability | Restaurant: General Luch -->
+        <section id="home" 
+            class="relative flex items-center justify-center min-h-[100dvh] pt-28 pb-10 sm:pt-36 sm:pb-20"
+            style="
+                background-image: linear-gradient(rgba(24,18,36,0.60),rgba(24,18,36,0.30)), url('back.png');
+                background-size: cover;
+                background-position: center;
+                background-repeat: no-repeat;
+            "
+        >
+            <div class="w-full max-w-6xl mx-auto flex flex-col-reverse lg:flex-row items-center justify-between px-4 sm:px-8 gap-10 lg:gap-0">
+                <!-- Left: Text Content -->
+                <div class="w-full lg:w-1/2 flex flex-col items-start justify-center text-left space-y-7 fade-in-up">
+                    <img src="logo.jpg" alt="General Luch Nazaré Logo" class="w-16 h-16 sm:w-20 sm:h-20 mb-2 sm:mb-4 rounded-full shadow-lg object-contain hidden sm:block border-2 border-cream" draggable="false" />
+                    <h1 class="font-heading text-3xl sm:text-5xl lg:text-6xl text-white leading-tight tracking-tight drop-shadow-lg">
+                        <span class="block text-white mb-1">General Luck</span>
+                        <span class="block text-2xl sm:text-3xl lg:text-4xl font-light text-white/80 drop-shadow-md mt-2">, Nazaré,</span>
+                    </h1>
+                    <p class="text-lg sm:text-xl lg:text-2xl text-white font-medium drop-shadow max-w-xl">
+                        Specialty Coffee, Matcha, Tea & Curated Goods
+                    </p>
+                    <p class="text-base sm:text-lg lg:text-xl text-white/95 font-light max-w-xl bg-black/30 backdrop-blur-sm rounded-xl p-4 shadow-lg">
+                        Descubra café de origem, matchas cuidadosamente preparados, chás artesanais e uma seleção de produtos únicos para uma experiência acolhedora e autêntica na Nazaré.
+                    </p>
+                    <div class="flex flex-wrap gap-2 mt-2 text-sm sm:text-base">
+                        <span class="bg-white/20 text-white px-3 py-1 rounded-full font-semibold shadow">Café Especialidade</span>
+                        <span class="bg-green-800/50 text-white px-3 py-1 rounded-full font-semibold shadow">Matcha</span>
+                        <span class="bg-yellow-900/30 text-white px-3 py-1 rounded-full font-semibold shadow">Chás</span>
+                        <span class="bg-black/30 text-white px-3 py-1 rounded-full font-semibold shadow">Curated Goods</span>
+                        <span class="bg-white/10 text-white px-3 py-1 rounded-full font-semibold shadow">Atmosfera Única</span>
+                        <span class="bg-green-900/30 text-white px-3 py-1 rounded-full font-semibold shadow">Handcrafted</span>
+                    </div>
+                    <div class="w-full flex justify-start">
+                        <a href="#find-us" 
+                           class="mt-6 px-8 py-3 rounded-2xl bg-white/80 text-black text-base sm:text-lg font-bold shadow-lg transition-all duration-200
+                                  hover:bg-black hover:text-white border-2 border-white/80 focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 drop-shadow"
+                           style="display:inline-block; min-width: 180px; text-align:center; letter-spacing:1px;">
+                            <span class="flex items-center justify-center gap-2">
+                                <svg width="24" height="24" fill="none" stroke="currentColor" class="inline-block" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8A5 5 0 0 0 7 8c0 5 5 13 5 13s5-8 5-13Z"/><circle cx="12" cy="8" r="2.5"/></svg>
+                                Reservar Mesa
+                            </span>
+                        </a>
+                    </div>
+                </div>
+                <!-- Right: Hero Image -->
+                <div class="w-full lg:w-1/2 flex items-center justify-center mb-8 lg:mb-0 fade-in-up">
+                    <div class="relative w-full flex justify-center">
+                        <img src="heroImage.jpg" alt="General Luch Nazaré Ambiente" class="w-64 sm:w-80 lg:w-[28rem] h-auto object-contain select-none drop-shadow-2xl rounded-xl border-4 border-cream bg-white/30" draggable="false" />
+                        <div class="absolute bottom-2 right-2 bg-black/60 rounded-full px-4 py-1 shadow text-xs sm:text-sm text-white font-medium hidden sm:block border border-white/30">
+                            Experiência Premium Nazaré
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Decorative Divider for Modern Touch -->
+            <div class="absolute left-1/2 -translate-x-1/2 bottom-0 w-32 h-1 rounded-full bg-white/50"></div>
+        </section>
+
+        
+        <main>
+            <!-- 3. About Us / Our Vibe Section for General Luck Store Nazaré with local images and text -->
+            <section id="our-vibe" class="py-16 sm:py-24 bg-cream/80">
+                <div class="max-w-4xl mx-auto px-4 flex flex-col gap-14">
+                    <!-- First: Image 1 (Interiors) Left, Text Right -->
+                    <div class="flex flex-col md:flex-row items-center gap-8 md:gap-12 fade-in-up">
+                        <div class="w-full md:w-1/2">
+                            <div class="relative w-full h-56 sm:h-72 md:h-80 rounded-xl shadow-md border border-cream overflow-hidden group">
+                                <div id="aboutus-carousel" class="w-full h-full">
+                                    <img 
+                                        src="first image .jpg"
+                                        alt="General Luck Store Nazaré - Interiores"
+                                        class="w-full h-full object-cover absolute left-0 top-0 opacity-100 transition-opacity duration-700 carousel-img rounded-xl"
+                                        loading="lazy"
+                                        style="z-index:2;"
+                                    >
+                                    <img 
+                                        src="third image .jpg"
+                                        alt="General Luck Store Nazaré - Café Especial"
+                                        class="w-full h-full object-cover absolute left-0 top-0 opacity-0 transition-opacity duration-700 carousel-img rounded-xl"
+                                        loading="lazy"
+                                        style="z-index:1;"
+                                    >
+                                </div>
+                                <!-- Carousel Indicators -->
+                                <div class="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-2 z-10">
+                                    <span class="carousel-dot block w-3 h-3 bg-deep-blue/80 rounded-full transition-all duration-300 border-2 border-cream shadow"></span>
+                                    <span class="carousel-dot block w-3 h-3 bg-lavender/50 rounded-full transition-all duration-300 border-2 border-cream shadow"></span>
+                                </div>
+                            </div>
+                            <script>
+                                // Simple Auto Carousel for About Us section
+                                (function() {
+                                    const carousel = document.querySelector("#aboutus-carousel");
+                                    if (!carousel) return;
+                                    const imgs = carousel.querySelectorAll('.carousel-img');
+                                    const dots = carousel.parentElement.querySelectorAll('.carousel-dot');
+                                    let idx = 0;
+                                    setInterval(() => {
+                                        imgs.forEach((img, i) => {
+                                            img.style.opacity = (i === (idx+1)%2) ? "1" : "0";
+                                            img.style.zIndex = (i === (idx+1)%2) ? "2" : "1";
+                                        });
+                                        dots.forEach((dot, i) => {
+                                            dot.classList.toggle('bg-deep-blue/80', i === (idx+1)%2);
+                                            dot.classList.toggle('bg-lavender/50', i !== (idx+1)%2);
+                                        });
+                                        idx = (idx+1)%2;
+                                    }, 3500);
+                                })();
+                            </script>
+                        </div>
+                        <div class="w-full md:w-1/2 flex flex-col justify-center text-left">
+                            <h3 class="font-heading text-2xl sm:text-3xl text-deep-blue mb-2">General Luck Store Nazaré</h3>
+                            <p class="text-base sm:text-lg text-deep-blue/90 leading-relaxed bg-white/60 rounded-lg py-3 px-4 shadow">
+                                O <span class="italic text-ocean-teal">General Luck Store</span> é a nova casa do café especial e experiências autênticas na Nazaré. Os nossos interiores foram pensados para inspirar conforto e partilha — um refúgio acolhedor para quem aprecia qualidade e um ambiente relaxado, a poucos passos do mar.
+                            </p>
+                        </div>
+                    </div>
+                    <!-- Second: Image 2 (Coffee Cup) Right, Text Left -->
+                    <div class="flex flex-col md:flex-row-reverse items-center gap-8 md:gap-12 fade-in-up">
+                        <div class="w-full md:w-1/2 relative">
+                            <img
+                                class="w-full h-56 sm:h-72 md:h-80 object-cover rounded-xl shadow-md border border-beige/30"
+                                src="second .jpg"
+                                alt="General Luck Store Nazaré - Café Artesanal"
+                                loading="lazy"
+                                style="object-fit:cover;"
+                            >
+                            <div class="absolute bottom-3 left-1/2 -translate-x-1/2 bg-white/90 px-4 py-1 rounded-full shadow text-xs sm:text-sm text-deep-blue font-semibold pointer-events-none select-none border border-lavender/20 transition-colors group-hover:bg-lavender/30">
+                                Café especial tirado na hora
+                            </div>
+                        </div>
+                        <div class="w-full md:w-1/2 flex flex-col justify-center text-left">
+                            <h3 class="font-heading text-xl sm:text-2xl text-deep-blue mb-2">Sabor, Aroma, Tradição</h3>
+                            <p class="text-base sm:text-lg text-deep-blue/90 leading-relaxed">
+                                Do grão à chávena, cada detalhe conta no <span class="font-semibold text-ocean-teal">General Luck Store Nazaré</span>. Com uma seleção cuidada de cafés especiais, preparações artesanais e opções únicas como matcha e chás, trazemos a essência do café moderno à cultura da Nazaré.
+                            </p>
+                        </div>
+                    </div>
+                    <!-- Third: Image 3 (Coffee & Everything) Full-width highlight -->
+                    <div class="fade-in-up flex flex-col items-center bg-gradient-to-br from-cream/95 via-beige/20 to-cream/20 rounded-2xl shadow-xl p-0 sm:p-0 border-0 relative overflow-hidden">
+                        <div class="relative w-full">
+                            <img 
+                                src="third image .jpg"
+                                alt="General Luck Store Nazaré - Mesa com café e produtos"
+                                class="w-full h-52 sm:h-64 md:h-72 object-cover rounded-t-2xl"
+                                loading="lazy"
+                            >
+                            <div class="absolute inset-0 bg-gradient-to-t from-white/90 via-white/40 to-transparent rounded-t-2xl"></div>
+                            <svg class="absolute bottom-0 left-0 w-full h-8 sm:h-10 md:h-12" viewBox="0 0 1440 60" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+                                <path d="M0,30 C360,60 1080,0 1440,30 L1440,60 L0,60 Z" fill="#D8A78822"/>
+                            </svg>
+                        </div>
+                        <div class="relative z-10 w-full flex flex-col items-center -mt-6 sm:-mt-8 px-4 pb-6">
+                            <div class="bg-white/90 backdrop-blur-sm rounded-xl shadow-lg px-4 py-4 sm:px-8 sm:py-6 max-w-2xl mx-auto border border-beige/10">
+                                <p class="text-base sm:text-lg text-deep-blue/80 text-center">
+                                    Da nossa mesa para a sua: cafés filtrados, bolos caseiros e produtos artesanais para saborear sem pressa. <span class="font-semibold text-deep-blue">General Luck Store Nazaré</span> é o seu destino para encontros, bons sabores e memórias junto ao Atlântico.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- 4. Secção do Menu: Slider bonito e compacto agora com cafés & burger -->
+            <section id="the-menu" class="py-14 sm:py-20 lg:py-32 bg-white/70 overflow-x-hidden">
+                <div class="max-w-7xl mx-auto px-2 sm:px-6 text-center">
+                    <h2 
+                        class="font-heading text-3xl sm:text-4xl md:text-5xl font-bold mb-8 fade-in-up"
+                        style="color: #3d352e;"
+                    >
+                        Explore os Nossos Cafés & Burgers
+                    </h2>
+                    <p 
+                        class="mb-8 text-base sm:text-lg max-w-2xl mx-auto fade-in-up"
+                        style="color: rgb(61 53 46 / 0.8);"
+                    >
+                        Dos melhores cafés de especialidade aos burgers mais apetitosos, temos opções para todos os gostos. Clique para saber mais sobre cada sugestão!
+                    </p>
+                    <div class="relative fade-in-up">
+                        <!-- Setas do Slider -->
+                        <button id="menu-slider-left" aria-label="Anterior" class="hidden md:flex items-center justify-center absolute left-0 top-1/2 -translate-y-1/2 z-10 p-2 rounded-full bg-white/90 shadow border border-beige/20 text-ocean-teal hover:bg-rose-gold hover:text-white transition md:-ml-7">
+                            <svg width="28" height="28" viewBox="0 0 20 20" fill="none"><path d="M13 16l-5-6 5-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </button>
+                        <!-- Viewport do Slider do Menu -->
+                        <div id="menu-slider-viewport"
+                            class="overflow-x-auto scrollbar-thin scrollbar-thumb-beige/30 scrollbar-track-transparent pl-1 pr-1"
+                            tabindex="0"
+                            style="scroll-snap-type: x mandatory;">
+                            <div id="menu-slider-track"
+                                class="flex gap-4 md:gap-8 py-1 md:py-3"
+                                style="min-width:900px;">
+                                <!-- Espresso -->
+                                <div class="min-w-[75vw] max-w-[300px] md:min-w-[220px] md:max-w-[260px] flex-shrink-0 bg-gradient-to-br from-white via-cream/60 to-pastel-pink/30 rounded-2xl shadow-xl border border-beige/20 p-3 flex flex-col items-center transition hover:-translate-y-1 hover:shadow-2xl cursor-pointer group"
+                                    data-dish="espresso"
+                                    style="scroll-snap-align: start;">
+                                    <div class="overflow-hidden rounded-xl aspect-[4/3] w-full bg-beige/10 mb-3">
+                                        <img src="https://plus.unsplash.com/premium_photo-1675435644687-562e8042b9db?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=449"
+                                             alt="Espresso" loading="lazy"
+                                             class="object-cover w-full h-32 sm:h-36 md:h-40 transition-transform duration-300 group-hover:scale-105 rounded-xl" />
+                                    </div>
+                                    <h3 class="font-heading mt-1 text-ocean-teal text-lg font-semibold mb-1">Espresso</h3>
+                                    <p class="text-dark-charcoal text-sm opacity-85 px-2 mb-1">Shot intenso de café 100% arábica, extraído à perfeição — para quem gosta de energia e aroma.</p>
+                                </div>
+                                <!-- Latte Art -->
+                                <div class="min-w-[75vw] max-w-[300px] md:min-w-[220px] md:max-w-[260px] flex-shrink-0 bg-gradient-to-br from-white via-pastel-pink/40 to-beige/40 rounded-2xl shadow-xl border border-beige/20 p-3 flex flex-col items-center transition hover:-translate-y-1 hover:shadow-2xl cursor-pointer group"
+                                    data-dish="latte"
+                                    style="scroll-snap-align: start;">
+                                    <div class="overflow-hidden rounded-xl aspect-[4/3] w-full bg-beige/10 mb-3">
+                                        <img src="https://images.unsplash.com/photo-1593443320739-77f74939d0da?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=436"
+                                             alt="Latte Art" loading="lazy"
+                                             class="object-cover w-full h-32 sm:h-36 md:h-40 transition-transform duration-300 group-hover:scale-105 rounded-xl" />
+                                    </div>
+                                    <h3 class="font-heading mt-1 text-ocean-teal text-lg font-semibold mb-1">Latte Art</h3>
+                                    <p class="text-dark-charcoal text-sm opacity-85 px-2 mb-1">Café suave com leite vaporizado, servido com desenhos de latte art — tão bonito quanto delicioso.</p>
+                                </div>
+                                <!-- Cappuccino -->
+                                <div class="min-w-[75vw] max-w-[300px] md:min-w-[220px] md:max-w-[260px] flex-shrink-0 bg-gradient-to-br from-white via-beige/60 to-lavender/40 rounded-2xl shadow-xl border border-beige/20 p-3 flex flex-col items-center transition hover:-translate-y-1 hover:shadow-2xl cursor-pointer group"
+                                    data-dish="cappuccino"
+                                    style="scroll-snap-align: start;">
+                                    <div class="overflow-hidden rounded-xl aspect-[4/3] w-full bg-beige/10 mb-3">
+                                        <img src="https://images.unsplash.com/photo-1517256064527-09c73fc73e38?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=387"
+                                             alt="Cappuccino" loading="lazy"
+                                             class="object-cover w-full h-32 sm:h-36 md:h-40 transition-transform duration-300 group-hover:scale-105 rounded-xl" />
+                                    </div>
+                                    <h3 class="font-heading mt-1 text-ocean-teal text-lg font-semibold mb-1">Cappuccino</h3>
+                                    <p class="text-dark-charcoal text-sm opacity-85 px-2 mb-1">Café encorpado com espuma cremosa de leite e polvilhado de cacau, um clássico reconfortante.</p>
+                                </div>
+                                <!-- Cold Brew -->
+                                <div class="min-w-[75vw] max-w-[300px] md:min-w-[220px] md:max-w-[260px] flex-shrink-0 bg-gradient-to-br via-beige/20 from-white to-cream/70 rounded-2xl shadow-xl border border-beige/20 p-3 flex flex-col items-center transition hover:-translate-y-1 hover:shadow-2xl cursor-pointer group"
+                                    data-dish="cold-brew"
+                                    style="scroll-snap-align: start;">
+                                    <div class="overflow-hidden rounded-xl aspect-[4/3] w-full bg-beige/10 mb-3">
+                                        <img src="https://images.unsplash.com/photo-1526650579294-8005820ec30a?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=464"
+                                             alt="Cold Brew" loading="lazy"
+                                             class="object-cover w-full h-32 sm:h-36 md:h-40 transition-transform duration-300 group-hover:scale-105 rounded-xl" />
+                                    </div>
+                                    <h3 class="font-heading mt-1 text-ocean-teal text-lg font-semibold mb-1">Cold Brew</h3>
+                                    <p class="text-dark-charcoal text-sm opacity-85 px-2 mb-1">Café extraído a frio por horas, refrescante, menos ácido e com sabor marcante — perfeito para dias quentes.</p>
+                                </div>
+                                <!-- Burger Especial -->
+                                <div class="min-w-[75vw] max-w-[300px] md:min-w-[220px] md:max-w-[260px] flex-shrink-0 bg-gradient-to-br from-white via-lavender/15 to-beige/40 rounded-2xl shadow-xl border border-beige/20 p-3 flex flex-col items-center transition hover:-translate-y-1 hover:shadow-2xl cursor-pointer group"
+                                    data-dish="burger-especial"
+                                    style="scroll-snap-align: start;">
+                                    <div class="overflow-hidden rounded-xl aspect-[4/3] w-full bg-beige/10 mb-3">
+                                        <img src="https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=600&q=80"
+                                             alt="Burger Especial" loading="lazy"
+                                             class="object-cover w-full h-32 sm:h-36 md:h-40 transition-transform duration-300 group-hover:scale-105 rounded-xl" />
+                                    </div>
+                                    <h3 class="font-heading mt-1 text-ocean-teal text-lg font-semibold mb-1">Burger Especial</h3>
+                                    <p class="text-dark-charcoal text-sm opacity-85 px-2 mb-1">Hambúrguer artesanal com carne suculenta, queijo derretido, vegetais frescos e molho da casa.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <button id="menu-slider-right" aria-label="Próximo" class="hidden md:flex items-center justify-center absolute right-0 top-1/2 -translate-y-1/2 z-10 p-2 rounded-full bg-white/90 shadow border border-beige/20 text-ocean-teal hover:bg-rose-gold hover:text-white transition md:-mr-7">
+                            <svg width="28" height="28" viewBox="0 0 20 20" fill="none"><path d="M7 16l5-6-5-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </button>
+                    </div>
+                    <div class="my-8">
+                        <a href="menu.html" class="inline-block font-heading text-base sm:text-lg text-white bg-ocean-teal hover:bg-rose-gold transition-colors px-6 py-3 rounded-full shadow-lg font-semibold tracking-wide">Ver Menu Completo</a>
+                    </div>
+                </div>
+                <!-- Modal de Popup -->
+                <div id="menu-popup-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/40 hidden">
+                    <div class="bg-white rounded-xl shadow-2xl max-w-sm w-full mx-4 p-6 relative animate-fadeIn">
+                        <button type="button" id="close-menu-popup" class="absolute top-3 right-3 text-2xl text-dark-charcoal/60 hover:text-rose-gold focus:outline-none" aria-label="Fechar">&times;</button>
+                        <div id="menu-popup-content"></div>
+                    </div>
+                </div>
+                <style>
+                    @keyframes fadeIn {
+                        from { opacity: 0; transform: scale(0.97);}
+                        to { opacity: 1; transform: scale(1);}
+                    }
+                    .animate-fadeIn { animation: fadeIn 0.2s ease; }
+
+                    #menu-slider-viewport::-webkit-scrollbar { display: none; }
+                    #menu-slider-viewport { -ms-overflow-style: none; scrollbar-width: none; scroll-behavior: smooth; }
+                </style>
+                <script>
+                // Detalhes dos cafés e burger (modal)
+                const menuDishesDetails = {
+                    "espresso": {
+                        title: "Espresso",
+                        img: "https://plus.unsplash.com/premium_photo-1675435644687-562e8042b9db?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=449",
+                        desc: "<b>Shot intenso e aromático</b><br> O nosso espresso é feito com grãos de especialidade para os amantes do café puro e encorpado.",
+                    },
+                    "latte": {
+                        title: "Latte Art",
+                        img: "https://images.unsplash.com/photo-1593443320739-77f74939d0da?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=436",
+                        desc: "<b>Arte na chávena</b><br> Café suave misturado com leite vaporizado, servido com desenhos que encantam os olhos e o paladar.",
+                    },
+                    "cappuccino": {
+                        title: "Cappuccino",
+                        img: "https://images.unsplash.com/photo-1517256064527-09c73fc73e38?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=387",
+                        desc: "<b>Cremoso e reconfortante</b><br> Combinação equilibrada entre café, leite e espuma densa, finalizado com pó de cacau.",
+                    },
+                    "cold-brew": {
+                        title: "Cold Brew",
+                        img: "https://images.unsplash.com/photo-1526650579294-8005820ec30a?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=464",
+                        desc: "<b>Café refrescante</b><br> Extraído a frio durante horas para um sabor suave, menos ácido e perfeito para refrescar.",
+                    },
+                    "burger-especial": {
+                        title: "Burger Especial",
+                        img: "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=600&q=80",
+                        desc: "<b>Hambúrguer artesanal</b><br> Pão macio, carne 100% bovina, queijo, molho secreto e vegetais frescos. Suculento e inesquecível!",
+                    }
+                };
+
+                document.addEventListener('DOMContentLoaded', function(){
+                    // --- Comportamento do slider compacto ---
+                    const sliderViewport = document.getElementById('menu-slider-viewport');
+                    const sliderTrack = document.getElementById('menu-slider-track');
+                    const slideEls = sliderTrack.querySelectorAll('[data-dish]');
+                    const leftBtn = document.getElementById('menu-slider-left');
+                    const rightBtn = document.getElementById('menu-slider-right');
+
+                    function getTileWidth() {
+                        // Padding/gap responsive
+                        let el = slideEls[0];
+                        let gap = parseInt((window.getComputedStyle(sliderTrack).gap || "16px"));
+                        return el.offsetWidth + gap;
+                    }
+
+                    if(leftBtn && rightBtn) {
+                        leftBtn.addEventListener('click', function() {
+                            sliderViewport.scrollBy({left: -getTileWidth() * 2.5, behavior: "smooth"});
+                        });
+                        rightBtn.addEventListener('click', function() {
+                            sliderViewport.scrollBy({left: getTileWidth() * 2.5, behavior: "smooth"});
+                        });
+                    }
+
+                    // Lógica do Modal
+                    const popupModal = document.getElementById('menu-popup-modal');
+                    const popupContent = document.getElementById('menu-popup-content');
+                    const closeBtn = document.getElementById('close-menu-popup');
+
+                    function closeModal() {
+                        popupModal.classList.add('hidden');
+                        document.body.style.overflow = '';
+                    }
+
+                    slideEls.forEach(function(card){
+                        card.addEventListener('click', function(){
+                            const key = card.getAttribute('data-dish');
+                            const dish = menuDishesDetails[key];
+                            if(dish) {
+                                popupContent.innerHTML = `
+                                    <img src="${dish.img}" alt="${dish.title}" class="w-full h-44 object-cover rounded-lg mb-4 shadow">
+                                    <h3 class="font-heading text-2xl" style="color: #3d352e;">${dish.title}</h3>
+                                    <p class="text-base leading-relaxed" style="color: rgb(61 53 46 / 0.8);">${dish.desc}</p>
+                                `;
+                                popupModal.classList.remove('hidden');
+                                document.body.style.overflow = 'hidden';
+                            }
+                        });
+                    });
+
+                    closeBtn.addEventListener('click', closeModal);
+                    popupModal.addEventListener('click', e => { if(e.target === popupModal) closeModal(); });
+                    document.addEventListener('keydown', function(e){
+                        if(!popupModal.classList.contains('hidden') && e.key === 'Escape') closeModal();
+                    });
+
+                    // Responsivo: Mostrar setas apenas em md+
+                    function updateArrows() {
+                        if(window.innerWidth >= 768) {
+                            leftBtn.classList.remove('hidden');
+                            rightBtn.classList.remove('hidden');
+                        } else {
+                            leftBtn.classList.add('hidden');
+                            rightBtn.classList.add('hidden');
+                        }
+                    }
+                    updateArrows();
+                    window.addEventListener('resize', updateArrows);
+                });
+                </script>
+            </section>
+
+            <!-- 5. Secção de Galeria (com Popup, "Ver Mais" sempre visível) -->
+            <section id="gallery" class="py-20 lg:py-32">
+                <div class="max-w-7xl mx-auto px-6 text-center">
+                    <h2 class="font-heading text-4xl lg:text-5xl mb-4 fade-in-up" style="color: rgb(61 53 46);">Apenas Boas Vibrações</h2>
+                    <p class="text-2xl font-heading mb-12 fade-in-up" style="color: rgb(61 53 46 / 0.8);">#generalluckstore</p>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                        <div class="fade-in-up">
+                            <img 
+                                src="first image .jpg" 
+                                alt="Lola Brunch And Coffee Galeria 1"
+                                class="rounded-lg shadow-md aspect-square object-cover cursor-pointer gallery-img"
+                                data-full="first image .jpg"
+                            >
+                        </div>
+                        <div class="fade-in-up">
+                            <img 
+                                src="second .jpg" 
+                                alt="Lola Brunch And Coffee Galeria 2"
+                                class="rounded-lg shadow-md aspect-square object-cover cursor-pointer gallery-img"
+                                data-full="second .jpg"
+                            >
+                        </div>
+                        <div class="fade-in-up">
+                            <img 
+                                src="https://lh3.googleusercontent.com/gps-cs-s/AC9h4nrbPb0bAB127CWYOWHgi76k9jyOvi1ZA1ToS0z66vNe8vLeDQeW2CJZb7wISRAjxv-a9ViK7YPSFnL7258zjEAlcKwOEY9EuXQd87l-djlNWLLPoX5yf4baA0qC5TQiHBZyj_HKb7eTKdfN=s680-w680-h510" 
+                                alt="Lola Brunch And Coffee Galeria 3"
+                                class="rounded-lg shadow-md aspect-square object-cover cursor-pointer gallery-img"
+                                data-full="https://lh3.googleusercontent.com/gps-cs-s/AC9h4nrbPb0bAB127CWYOWHgi76k9jyOvi1ZA1ToS0z66vNe8vLeDQeW2CJZb7wISRAjxv-a9ViK7YPSFnL7258zjEAlcKwOEY9EuXQd87l-djlNWLLPoX5yf4baA0qC5TQiHBZyj_HKb7eTKdfN=s680-w680-h510"
+                            >
+                        </div>
+                        <div class="fade-in-up">
+                            <img 
+                                src="https://lh3.googleusercontent.com/p/AF1QipOxw6wi_etbLsQy_wiqkCvgebyco034npeWRP9J=s680-w680-h510" 
+                                alt="Lola Brunch And Coffee Galeria 4"
+                                class="rounded-lg shadow-md aspect-square object-cover cursor-pointer gallery-img"
+                                data-full="https://lh3.googleusercontent.com/p/AF1QipOxw6wi_etbLsQy_wiqkCvgebyco034npeWRP9J=s680-w680-h510"
+                            >
+                        </div>
+                        <div class="fade-in-up">
+                            <img 
+                                src="https://lh3.googleusercontent.com/gps-cs-s/AC9h4nqEy02z0UonhCHFiv4YjdxTe9Qvb9EoZM8WW9wGmrzWZZykzswIC-Q4YQIc6OIpFzQCeodqy5KuaASyVqkzWSfn3_ORpoazswGrCXaNThR9EDv5x_-AjpCZkE6KF9byB9fUf1g=s680-w680-h510" 
+                                alt="Lola Brunch And Coffee Galeria 5"
+                                class="rounded-lg shadow-md aspect-square object-cover cursor-pointer gallery-img"
+                                data-full="https://lh3.googleusercontent.com/gps-cs-s/AC9h4nqEy02z0UonhCHFiv4YjdxTe9Qvb9EoZM8WW9wGmrzWZZykzswIC-Q4YQIc6OIpFzQCeodqy5KuaASyVqkzWSfn3_ORpoazswGrCXaNThR9EDv5x_-AjpCZkE6KF9byB9fUf1g=s680-w680-h510"
+                            >
+                        </div>
+                        <div class="fade-in-up">
+                            <img 
+                                src="third image .jpg"
+                                alt="Lola Brunch And Coffee Galeria 6"
+                                class="rounded-lg shadow-md aspect-square object-cover cursor-pointer gallery-img"
+                                data-full="third image .jpg"
+                            >
+                        </div>
+                        <!-- Botão "Ver Mais" sempre visível, não escondido no telemóvel -->
+                        <div class="fade-in-up">
+                            <a href="gallery.html" class="block w-full h-full">
+                                <div class="rounded-lg shadow-md aspect-square flex items-center justify-center bg-ocean-teal/10 hover:bg-ocean-teal/20 transition cursor-pointer min-h-[100px]">
+                                    <span class="font-heading text-lg" style="color: rgb(61 53 46 / 0.8);">Ver Mais<br>Fotos</span>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Modal de Popup da Galeria -->
+                <div id="gallery-popup-modal" class="fixed inset-0 z-50 bg-black/80 flex items-center justify-center hidden">
+                    <div class="relative max-w-3xl w-full px-4">
+                        <button id="close-gallery-popup" class="absolute top-2 right-2 text-white text-3xl font-bold bg-black/40 rounded-full w-10 h-10 flex items-center justify-center hover:bg-black/70 transition" aria-label="Fechar">&times;</button>
+                        <img id="gallery-popup-img" src="" alt="Galeria - Imagem ampliada" class="rounded-lg shadow-2xl max-h-[80vh] w-auto mx-auto block bg-white">
+                    </div>
+                </div>
+                <script>
+                    document.addEventListener('DOMContentLoaded', function() {
+                        // Lógica do popup da galeria
+                        const galleryImgs = document.querySelectorAll('.gallery-img');
+                        const modal = document.getElementById('gallery-popup-modal');
+                        const modalImg = document.getElementById('gallery-popup-img');
+                        const closeBtn = document.getElementById('close-gallery-popup');
+                        galleryImgs.forEach(img => {
+                            img.addEventListener('click', function() {
+                                modalImg.src = this.getAttribute('data-full');
+                                modal.classList.remove('hidden');
+                                document.body.style.overflow = 'hidden';
+                            });
+                        });
+                        closeBtn.addEventListener('click', function() {
+                            modal.classList.add('hidden');
+                            modalImg.src = '';
+                            document.body.style.overflow = '';
+                        });
+                        modal.addEventListener('click', function(e) {
+                            if (e.target === modal) {
+                                modal.classList.add('hidden');
+                                modalImg.src = '';
+                                document.body.style.overflow = '';
+                            }
+                        });
+                        document.addEventListener('keydown', function(e) {
+                            if (!modal.classList.contains('hidden') && e.key === 'Escape') {
+                                modal.classList.add('hidden');
+                                modalImg.src = '';
+                                document.body.style.overflow = '';
+                            }
+                        });
+                    });
+                </script>
+            </section>
+            <!-- Secção de Testemunhos (Tema General Luck Store, Nazaré, Portugal, Verde Suave) -->
+            <section class="py-16 lg:py-24 bg-gradient-to-br from-light-bg via-white/80 to-ocean-teal/5">
+                <div class="max-w-3xl mx-auto px-6">
+                    <h2 
+                        class="font-heading text-2xl md:text-3xl text-center mb-12 font-extrabold tracking-tight"
+                        style="color: rgb(61 53 46 / var(--tw-text-opacity, 1));"
+                    >
+                        O que dizem sobre General Luck Store
+                    </h2>
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <div class="fade-in-up bg-white/95 border border-ocean-teal/10 px-6 py-8 rounded-2xl shadow-xl text-center flex flex-col justify-between hover:shadow-lg transition duration-300">
+                            <p class="text-lg md:text-xl italic mb-4 leading-relaxed"
+                               style="color: rgb(61 53 46 / 0.8);"
+                            >
+                                “Ambiente acolhedor, brunch delicioso e cafés incríveis! Uma experiência memorável na Nazaré.”
+                            </p>
+                            <div class="flex flex-col items-center gap-1 mt-2">
+                                <span class="font-bold tracking-wide" style="color: rgb(61 53 46 / var(--tw-text-opacity, 1));">Maria F.</span>
+                                <span class="text-ocean-teal text-sm font-medium">Nazaré</span>
+                                <span class="text-yellow-400 text-lg mt-1">★★★★★</span>
+                            </div>
+                        </div>
+                        <div class="fade-in-up bg-white/95 border border-ocean-teal/10 px-6 py-8 rounded-2xl shadow-xl text-center flex flex-col justify-between hover:shadow-lg transition duration-300">
+                            <p class="text-lg md:text-xl italic mb-4 leading-relaxed"
+                               style="color: rgb(61 53 46 / 0.8);"
+                            >
+                                “Tudo fresco, feito com carinho e uma equipa super simpática. Adorei a vibe e vou voltar em breve!”
+                            </p>
+                            <div class="flex flex-col items-center gap-1 mt-2">
+                                <span class="font-bold tracking-wide" style="color: rgb(61 53 46 / var(--tw-text-opacity, 1));">Pedro C.</span>
+                                <span class="text-ocean-teal text-sm font-medium">Nazaré</span>
+                                <span class="text-yellow-400 text-lg mt-1">★★★★★</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- Secção Encontre-nos -->
+            <section id="find-us" class="py-20 lg:py-32 bg-white/50">
+                <div class="max-w-5xl mx-auto px-6 grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                    <!-- Logo & Informações -->
+                    <div class="fade-in-up space-y-8 flex flex-col items-center">
+                        <img src="logo.jpg" alt="General Luck Store Logo" class="w-40 h-40 object-contain mx-auto rounded-full shadow-xl bg-white p-4">
+                        <div class="bg-white/70 p-6 rounded-lg shadow-lg w-full">
+                            <h3 class="font-heading text-2xl text-dark-charcoal mb-4">Informações Importantes</h3>
+                            <div class="space-y-3 text-dark-charcoal/90">
+                                <p><strong>Horário:</strong> Todos os Dias, 12:00 - 22:00</p>
+                                <p><strong>Localização:</strong> R. António Carvalho Laranjo 23A, 2450-106 Nazaré, Portugal</p>
+                                <p class="text-sm italic mt-2">Para grupos superiores a 6 pessoas, por favor contacte-nos diretamente.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Mapa & Botão Reservar -->
+                    <div class="fade-in-up flex flex-col items-center space-y-8">
+                        <div class="w-full h-72 md:h-96 rounded-lg overflow-hidden shadow-2xl">
+                            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d12297.022977023002!2d-9.082590907487576!3d39.598921027209116!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd18a9007ae07c15%3A0xf5daade4c8125b2e!2sGeneral%20Luck!5e0!3m2!1sen!2sin!4v1760558655315!5m2!1sen!2sin" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                        </div>
+                        <a href="reserve.html" class="inline-block bg-ocean-teal text-white font-heading text-lg px-8 py-3 rounded-full shadow-lg hover:bg-sunny-coral transition-colors duration-200">Reservar Mesa</a>
+                    </div>
+                </div>
+            </section>
+        </main>
+        
+        <footer class="bg-light-bg border-t border-rose-gold/20">
+            <div class="max-w-7xl mx-auto px-6 py-12 flex flex-col md:flex-row md:justify-between md:items-center gap-10 text-dark-charcoal/80">
+                <!-- Logo & Slogan -->
+                <div class="flex flex-col items-center md:items-start space-y-3">
+                    <img src="logo.jpg" alt="General Luck Store Logo" class="w-20 h-20 object-contain rounded-full shadow-md bg-white p-2 mb-2">
+                    <span class="font-heading text-xl" style="color:rgb(64,75,160);">General Luck Store</span>
+                    <span class="italic text-sm text-dark-charcoal/60">Café de Especialidade • Nazaré, Portugal</span>
+                </div>
+                <!-- Ligações Rápidas -->
+                <div class="flex flex-col items-center space-y-2">
+                    <span class="font-bold text-dark-charcoal mb-2">Ligações Rápidas</span>
+                    <nav class="flex flex-col space-y-1 text-base">
+                        <a href="index.html" class="hover:text-ocean-teal transition">Início</a>
+                        <a href="menu.html" class="hover:text-ocean-teal transition">Menu</a>
+                        <a href="gallery.html" class="hover:text-ocean-teal transition">Galeria</a>
+                        <a href="reserve.html" class="hover:text-ocean-teal transition">Reservas</a>
+                    </nav>
+                </div>
+                <!-- Contacto & Redes Sociais -->
+                <div class="flex flex-col items-center md:items-end space-y-3">
+                    <span class="font-bold text-dark-charcoal mb-2">Contacto</span>
+                    <p class="text-sm">R. António Carvalho Laranjo 23A,<br>2450-106 Nazaré, Portugal</p>
+                    <div class="flex space-x-4 mt-2">
+                        <a href="https://www.instagram.com/general.luck.store/" target="_blank" aria-label="Instagram" class="text-ocean-teal hover:text-sunny-coral transition">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="1.5"/></svg>
+                        </a>
+                        <a href="https://www.facebook.com/p/General-Luck-61579358521734/" target="_blank" aria-label="Facebook" class="text-ocean-teal hover:text-sunny-coral transition">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M17 2.1c-3.9 0-7 3.1-7 7v2H7v4h3v8h4v-8h3l1-4h-4V9c0-1.1.9-2 2-2h2V3.1c-.7-.1-1.4-.1-2-.1z"/></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-rose-gold/10 py-6 px-6 text-center text-xs text-dark-charcoal/60 bg-white/60">
+                <div class="flex flex-col md:flex-row md:justify-between md:items-center max-w-7xl mx-auto">
+                    <span>&copy; <span id="year"></span> General Luck Store. Todos os direitos reservados.</span>
+                    <span class="mt-2 md:mt-0">Website por <a href="https://skycresce.netlify.app/" target="_blank" class="underline hover:text-rose-gold">Skycresce</a></span>
+                </div>
+            </div>
+            <script>
+                // Coloca o ano atual no rodapé
+                document.addEventListener('DOMContentLoaded', function() {
+                    var yearSpan = document.getElementById('year');
+                    if(yearSpan) yearSpan.textContent = new Date().getFullYear();
+                });
+            </script>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+           
+            // --- Header Scroll Effect ---
+            const mainNav = document.getElementById('main-nav');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    mainNav.classList.add('bg-light-bg/90', 'backdrop-blur-md', 'shadow-md');
+                } else {
+                    mainNav.classList.remove('bg-light-bg/90', 'backdrop-blur-md', 'shadow-md');
+                }
+            });
+
+            // --- Menu Carousel (if it exists) ---
+            const track = document.querySelector('.carousel-track');
+            if(track) {
+                let isDown = false, startX, scrollLeft;
+                const container = document.querySelector('.carousel-container');
+                container.addEventListener('mousedown', (e) => { isDown = true; container.classList.add('active'); startX = e.pageX - container.offsetLeft; scrollLeft = container.scrollLeft; });
+                container.addEventListener('mouseleave', () => { isDown = false; container.classList.remove('active'); });
+                container.addEventListener('mouseup', () => { isDown = false; container.classList.remove('active'); });
+                container.addEventListener('mousemove', (e) => {
+                    if(!isDown) return;
+                    e.preventDefault();
+                    const x = e.pageX - container.offsetLeft;
+                    const walk = (x - startX) * 2;
+                    container.scrollLeft = scrollLeft - walk;
+                });
+            }
+
+            // --- Fade-in Observer ---
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1 });
+            document.querySelectorAll('.fade-in-up').forEach(el => observer.observe(el));
+        });
+    </script>
+</body>
+</html>

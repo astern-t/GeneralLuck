@@ -1,0 +1,195 @@
+<!-- Start of Selection -->
+<!DOCTYPE html>
+<html lang="pt-PT" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reservas - General Luck</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'heading': ['Poppins', 'sans-serif'],
+                        'body': ['Lora', 'serif'],
+                    },
+                    colors: {
+                        'main-green': '#42996D',
+                        'header-dark': 'rgb(61 53 46 / <alpha-value>)',
+                        'light-bg': '#FAF7F2',
+                        'gray-header': 'rgb(61 53 46 / var(--tw-text-opacity, 1))',
+                        'gray-text': 'rgb(61 53 46 / 0.8)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .fade-in-up { opacity: 0; transform: translateY(20px); transition: opacity 0.8s ease-out, transform 0.8s ease-out; }
+        .fade-in-up.is-visible { opacity: 1; transform: translateY(0); }
+        .form-input {
+            width: 100%;
+            background-color: rgba(255, 255, 255, 0.5);
+            border: 1px solid rgba(61, 53, 46, 0.2);
+            padding: 0.75rem 1rem;
+            border-radius: 0.5rem;
+            transition: all 0.2s ease-in-out;
+            color: rgb(61 53 46 / 0.8);
+        }
+        .form-input:focus {
+            outline: none;
+            border-color: #42996D;
+            box-shadow: 0 0 0 3px rgba(66, 153, 109, 0.2);
+        }
+        @keyframes fade-in-up {
+            from { opacity: 0; transform: translateY(30px);}
+            to { opacity: 1; transform: translateY(0);}
+        }
+        .animate-fade-in-up {
+            animation: fade-in-up 0.6s cubic-bezier(.4,1.4,.6,1) both;
+        }
+    </style>
+</head>
+<body class="bg-light-bg font-body" style="color: rgb(61 53 46 / 0.8);">
+
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+
+        <!-- Header -->
+        <header class="text-center mb-12 sm:mb-16 fade-in-up">
+            <div class="flex flex-col items-center justify-center mb-4">
+                <img src="logo.jpg" alt="Logótipo da General Luck" class="w-16 h-16 sm:w-20 sm:h-20 rounded-full shadow-lg object-contain mb-2" draggable="false" />
+            </div>
+            <h1 class="font-heading text-4xl sm:text-5xl md:text-6xl" style="color:rgb(61 53 46 / var(--tw-text-opacity, 1));">Reserva a Tua Mesa</h1>
+            <p class="mt-4 text-lg sm:text-xl italic" style="color: rgb(61 53 46 / 0.8);">Mal podemos esperar para recebê-lo!</p>
+            <a href="index.html" class="inline-block mt-6 text-sm border border-main-green rounded-full px-4 py-2 text-main-green hover:bg-main-green hover:text-white transition-colors">
+                &larr; Voltar ao Início
+            </a>
+        </header>
+
+        <main class="grid grid-cols-1 lg:grid-cols-2 gap-12 sm:gap-16 items-start">
+            
+            <!-- Coluna da Esquerda: Formulário -->
+            <div class="fade-in-up bg-white/60 p-6 sm:p-10 rounded-lg shadow-xl">
+                <h2 class="font-heading text-3xl mb-6" style="color:rgb(61 53 46 / var(--tw-text-opacity, 1));">Detalhes da Reserva</h2>
+                <form id="reservation-form" class="space-y-6">
+                    <div>
+                        <label for="name" class="block text-sm font-semibold mb-2">Nome Completo</label>
+                        <input type="text" id="name" name="name" class="form-input" required autocomplete="name">
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label for="guests" class="block text-sm font-semibold mb-2">Convidados</label>
+                            <select id="guests" name="guests" class="form-input" required>
+                                <option>1 pessoa</option>
+                                <option selected>2 pessoas</option>
+                                <option>3 pessoas</option>
+                                <option>4 pessoas</option>
+                                <option>5 pessoas</option>
+                                <option>6 pessoas</option>
+                            </select>
+                        </div>
+                        <!-- Removido campo de telefone -->
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label for="date" class="block text-sm font-semibold mb-2">Data</label>
+                            <input type="date" id="date" name="date" class="form-input" required lang="pt-PT">
+                        </div>
+                        <div>
+                            <label for="time" class="block text-sm font-semibold mb-2">Hora</label>
+                            <input type="time" id="time" name="time" class="form-input" required lang="pt-PT">
+                        </div>
+                    </div>
+                    <div>
+                        <label for="requests" class="block text-sm font-semibold mb-2">Pedidos Especiais (opcional)</label>
+                        <textarea id="requests" name="requests" rows="3" class="form-input" placeholder="ex: aniversário, alergias"></textarea>
+                    </div>
+                    <div>
+                        <button type="submit" class="w-full mt-2 px-8 py-4 bg-main-green text-white font-bold tracking-wide rounded-full text-lg hover:bg-opacity-90 transition-transform duration-300 transform hover:scale-105" style="background-color: #42996D;">
+                            Reservar Mesa
+                        </button>
+                    </div>
+                </form>
+                <!-- Popup Success Modal -->
+                <div id="form-success-message" class="fixed inset-0 z-50 flex items-center justify-center bg-black/40 hidden">
+                    <div class="bg-main-green/95 text-white rounded-2xl shadow-2xl px-8 py-10 max-w-md w-full text-center relative animate-fade-in-up">
+                        <button id="close-success-popup" type="button" class="absolute top-3 right-3 text-white text-3xl font-bold rounded-full hover:bg-white/20 w-10 h-10 flex items-center justify-center transition">
+                            &times;
+                        </button>
+                        <svg class="mx-auto mb-4" width="56" height="56" fill="none" viewBox="0 0 56 56">
+                            <circle cx="28" cy="28" r="28" fill="#fff" fill-opacity="0.15"/>
+                            <path d="M18 29.5l7 7 13-13" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        <h3 class="font-heading text-2xl mb-2">Obrigado!</h3>
+                        <p class="text-lg font-medium mb-1">O seu pedido foi enviado.</p>
+                        <p class="text-base opacity-90">Confirmaremos a reserva em breve.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Coluna da Direita: Informações & Imagem -->
+            <div class="fade-in-up space-y-8">
+                <img src="logo.jpg" alt="Logótipo da General Luck" class="w-40 h-40 mx-auto object-contain rounded-full shadow-xl bg-white/80 p-4" />
+                <div class="bg-white/50 p-6 rounded-lg shadow-lg">
+                    <h3 class="font-heading text-2xl mb-4" style="color:rgb(61 53 46 / var(--tw-text-opacity, 1));">Informações Importantes</h3>
+                    <div class="space-y-3" style="color: rgb(61 53 46 / 0.9);">
+                        <p><strong>Horário:</strong> Segunda a Domingo, 09:00 - 20:00</p>
+                        <p><strong>Localização:</strong> General Luck, Rua da Vitória 96, 2460-018 Alcobaça, Portugal</p>
+                        <p class="text-sm italic mt-2">Para grupos maiores que 6 pessoas, por favor contacte-nos presencialmente.</p>
+                    </div>
+                    <div class="w-full h-48 rounded-lg overflow-hidden shadow-md mt-6">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d12297.022977023002!2d-9.082590907487576!3d39.598921027209116!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd18a9007ae07c15%3A0xf5daade4c8125b2e!2sGeneral%20Luck!5e0!3m2!1sen!2sin!4v1760559610815!5m2!1sen!2sin" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+        <footer class="text-center mt-16 sm:mt-24 pt-8 border-t border-main-green/10 mt-12">
+            <p style="color: rgb(61 53 46 / 0.7);">Encontre-nos em Rua da Vitória 96, 2460-018 Alcobaça</p>
+            <p class="text-sm" style="color: rgb(61 53 46 / 0.5); margin-top: 1rem;">
+                Website concebido e desenvolvido por <a href="https://skycresce.netlify.app/" target="_blank" class="underline hover:text-main-green">Skycresce</a>
+            </p>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // --- Submissão do Formulário ---
+            const reservationForm = document.getElementById('reservation-form');
+            const successMessage = document.getElementById('form-success-message');
+            reservationForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                successMessage.classList.remove('hidden');
+                reservationForm.reset();
+                setTimeout(() => { successMessage.classList.add('hidden'); }, 5000);
+            });
+
+            // --- Observador de Fade-in ---
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.fade-in-up').forEach(el => {
+                observer.observe(el);
+            });
+
+            // Ano do rodapé (footer)
+            const yearSpan = document.getElementById('footer-year');
+            if (yearSpan) {
+                yearSpan.textContent = new Date().getFullYear();
+            }
+        });
+    </script>
+
+</body>
+</html>
+<!-- End of Selection --
